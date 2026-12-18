@@ -19,6 +19,12 @@ jobs:
           flutter-version: "3.24.0"
           channel: stable
       - run: flutter create --platforms=android --org com.humsafarx --project-name humsafarx .
+      - name: Write google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          mkdir -p android/app
+          printf '%s\n' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
